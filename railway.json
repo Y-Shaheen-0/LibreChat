@@ -1,0 +1,36 @@
+{
+  "$schema": "https://railway.app/railway.schema.json",
+  "build": {
+    "builder": "dockerfile",
+    "buildCommand": "docker build -t librechat:latest --build-arg NODE_MAX_OLD_SPACE_SIZE=6144 .",
+    "watchPatterns": ["Dockerfile", "package.json", "package-lock.json"]
+  },
+  "deploy": {
+    "startCommand": "npm run backend",
+    "restartPolicyMaxRetries": 3,
+    "restartPolicyWindowMs": 60000
+  },
+  "healthchecks": {
+    "startup": {
+      "path": "/health",
+      "initialDelaySeconds": 30,
+      "periodSeconds": 10,
+      "timeoutSeconds": 5,
+      "failureThreshold": 3
+    },
+    "readiness": {
+      "path": "/readyz",
+      "initialDelaySeconds": 45,
+      "periodSeconds": 10,
+      "timeoutSeconds": 5,
+      "failureThreshold": 3
+    },
+    "liveness": {
+      "path": "/livez",
+      "initialDelaySeconds": 60,
+      "periodSeconds": 30,
+      "timeoutSeconds": 5,
+      "failureThreshold": 3
+    }
+  }
+}

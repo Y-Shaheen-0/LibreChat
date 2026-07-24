@@ -1,0 +1,43 @@
+[build]
+builder = "dockerfile"
+buildCommand = "docker build -t librechat:latest --build-arg NODE_MAX_OLD_SPACE_SIZE=6144 ."
+
+[deploy]
+startCommand = "npm run backend"
+numReplicas = 1
+restartPolicyMaxRetries = 3
+restartPolicyWindowMs = 60000
+
+[start]
+cmd = "npm run backend"
+
+[healthchecks.startup]
+path = "/health"
+initialDelaySeconds = 30
+periodSeconds = 10
+timeoutSeconds = 5
+failureThreshold = 3
+
+[healthchecks.readiness]
+path = "/readyz"
+initialDelaySeconds = 45
+periodSeconds = 10
+timeoutSeconds = 5
+failureThreshold = 3
+
+[healthchecks.liveness]
+path = "/livez"
+initialDelaySeconds = 60
+periodSeconds = 30
+timeoutSeconds = 5
+failureThreshold = 3
+
+[variables]
+NODE_ENV = "production"
+HOST = "0.0.0.0"
+PORT = "3080"
+NO_INDEX = "true"
+TRUST_PROXY = "1"
+NODE_MAX_OLD_SPACE_SIZE = "6144"
+DEBUG_LOGGING = "true"
+LOG_TO_FILE = "true"
